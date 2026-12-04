@@ -2163,7 +2163,7 @@ p {
 /* Smaller headings that split a section into parts */
 .case-block .case-subhead {
     max-width: var(--case-measure);
-    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 1rem;
     color: var(--text);
     font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
     line-height: 1.3;
