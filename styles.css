@@ -2085,6 +2085,146 @@ p {
     background: #ff7a59;
 }
 
+/* A short run of app screens in order, each with a label underneath.
+   Each item grows in proportion to its screen's pixel width (--w), so
+   screens of different shapes all end up the same height. */
+.case-steps__list {
+    display: flex;
+    gap: clamp(0.75rem, 0.4rem + 1.4vw, 1.5rem);
+    margin: 0;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1rem, 0.5rem + 3vw, 3rem);
+    list-style: none;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.35), rgba(255, 177, 135, 0.25));
+}
+
+:root[data-theme="dark"] .case-steps__list {
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.12), rgba(255, 177, 135, 0.08));
+}
+
+.case-steps__item {
+    flex: var(--w) 1 0;
+    min-width: 0;
+}
+
+.case-figure .case-steps__screen {
+    border: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+}
+
+:root[data-theme="dark"] .case-figure .case-steps__screen {
+    filter: none;
+}
+
+.case-block .case-steps__kicker {
+    margin: 1rem 0 0.3rem;
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.case-block .case-steps__text {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+/* Screen recordings in iPhone frames, and short runs of screens that
+   would otherwise grow too big, sit side by side and centred */
+.case-steps__list--videos,
+.case-steps__list--narrow {
+    justify-content: center;
+}
+
+.case-steps__list--videos .case-steps__item {
+    flex: 0 1 300px;
+}
+
+.case-steps__list--narrow .case-steps__item {
+    flex: 0 1 260px;
+}
+
+.case-steps__list--videos .phone-device {
+    width: 100%;
+}
+
+/* A wide image with a transparent background, shown on the gradient stage */
+.case-figure .case-stage__image {
+    border: 0;
+    border-radius: 0;
+}
+
+/* Smaller headings that split a section into parts */
+.case-block .case-subhead {
+    max-width: var(--case-measure);
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    color: var(--text);
+    font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+    line-height: 1.3;
+}
+
+/* Phones: two rows of two. The invisible full-width break sits between
+   the second and third screens. */
+@media (max-width: 640px) {
+    .case-steps__list--videos .case-steps__item {
+        flex: 1 1 0;
+    }
+
+    .case-steps__list {
+        flex-wrap: wrap;
+        row-gap: 1.75rem;
+    }
+
+    .case-steps__list::after {
+        content: "";
+        flex-basis: 100%;
+        order: 2;
+    }
+
+    .case-steps__item:nth-child(-n + 2) {
+        order: 1;
+    }
+
+    .case-steps__item:nth-child(n + 3) {
+        order: 3;
+    }
+
+    .case-block .case-steps__kicker {
+        margin-top: 0.75rem;
+        font-size: 0.66rem;
+    }
+
+    .case-block .case-steps__text {
+        font-size: 0.8rem;
+    }
+
+    /* Longer runs of screens scroll sideways on phones instead of wrapping.
+       Each screen is 330px tall: width = its pixel width x 330 / 2000. */
+    .case-steps__list--scroll {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: clamp(1rem, 0.5rem + 3vw, 3rem);
+    }
+
+    .case-steps__list--scroll::after {
+        display: none;
+    }
+
+    .case-steps__list--scroll .case-steps__item {
+        order: 0;
+        flex: 0 0 auto;
+        width: calc(var(--w) * 0.165px);
+        scroll-snap-align: start;
+    }
+}
+
 /* Text that continues after an image needs room to breathe */
 .case-figure + p,
 .case-media + p {
