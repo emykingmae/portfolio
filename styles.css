@@ -622,6 +622,16 @@ p {
     background: #fff;
 }
 
+/* A single image of desktop and phone screens that fills the card image area */
+.study-card__screens {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+}
+
 /* Two large, upright phones side by side, cropped by the bottom of the
    card image. Uses the transparent phone exports (978 x 2000). */
 .study-card__phone {
@@ -1985,6 +1995,514 @@ p {
         opacity: 1;
         transform: none;
         transition: none;
+    }
+}
+
+/* Charts drawn in HTML, on the same soft gradient stage as the quotes.
+   Used for survey results in the Reforge case study. */
+.case-chart__stage {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.25rem, 0.5rem + 3.5vw, 3.5rem);
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.35), rgba(255, 177, 135, 0.25));
+}
+
+:root[data-theme="dark"] .case-chart__stage {
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.12), rgba(255, 177, 135, 0.08));
+}
+
+.case-chart__heading {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+/* Horizontal bars: label, track, value. Each row sets --value (0 to 100). */
+.case-bars {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-bars__row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: 1rem;
+}
+
+.case-bars__label,
+.case-bars__value {
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.case-bars__value {
+    text-align: right;
+}
+
+.case-bars__track {
+    display: block;
+    height: 1.35rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 999px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.case-bars__fill {
+    display: block;
+    width: calc(var(--value) * 1%);
+    height: 100%;
+    background: var(--brand-blue);
+}
+
+/* The rows the story is about: orange, like the site's second accent */
+.case-bars__row--focus .case-bars__fill,
+.case-chart__swatch {
+    background: var(--brand-orange);
+}
+
+.case-chart__note {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.case-chart__swatch {
+    flex: 0 0 auto;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 4px;
+}
+
+/* One 100% bar split into segments, with a big headline number above */
+.case-split {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.case-split__headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    max-width: none;
+    color: var(--text);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+    font-weight: 600;
+}
+
+.case-split__number {
+    color: #1481c1;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+:root[data-theme="dark"] .case-split__number {
+    color: var(--brand-blue);
+}
+
+.case-split__bar {
+    display: flex;
+    height: 2.5rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 4px 4px 0 0 var(--card-stroke);
+    overflow: hidden;
+}
+
+.case-split__bar .case-split__segment {
+    flex: 0 0 calc(var(--value) * 1%);
+}
+
+.case-split__bar .case-split__segment + .case-split__segment {
+    border-left: 2px solid var(--card-stroke);
+}
+
+.case-split__segment--1 { background: #1481c1; }
+.case-split__segment--2 { background: var(--brand-blue); }
+.case-split__segment--3 { background: #d6d6d6; }
+.case-split__segment--4 { background: var(--brand-orange); }
+
+.case-split__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+.case-split__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.case-split__key {
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 4px;
+}
+
+/* Two pull quotes side by side, styled like the quote carousel card */
+.case-voices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.case-voices__card {
+    display: grid;
+    align-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 6px 6px 0 0 var(--card-shadow-blue);
+}
+
+.case-voices__card::before {
+    content: "“";
+    height: 0.45em;
+    color: var(--brand-orange);
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.case-block .case-voices__card p {
+    margin: 0;
+    color: #151515;
+    font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.case-voices__card footer {
+    color: #4d4d4d;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Two images side by side, each with a caption */
+.case-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+}
+
+/* The AI prompt, rebuilt as a spec: the rules beside the prompt itself */
+.case-prompt__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.25rem, 1rem + 1vw, 2rem);
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.25rem, 0.5rem + 3.5vw, 3.5rem);
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.35), rgba(255, 177, 135, 0.25));
+}
+
+:root[data-theme="dark"] .case-prompt__stage {
+    background: linear-gradient(160deg, rgba(151, 217, 255, 0.12), rgba(255, 177, 135, 0.08));
+}
+
+.case-prompt__rules {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+}
+
+.case-prompt__list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-prompt__list li {
+    padding-left: 1.6rem;
+    position: relative;
+    color: var(--text);
+    line-height: 1.45;
+}
+
+.case-prompt__list li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.45em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--brand-orange);
+}
+
+.case-prompt__card {
+    padding: 1.25rem 1.4rem;
+    border: 2px solid var(--card-stroke);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 4px 4px 0 0 var(--card-stroke);
+    color: #151515;
+}
+
+.case-block .case-prompt__label {
+    margin: 0 0 0.75rem;
+    color: #4d4d4d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.case-block .case-prompt__text {
+    margin: 0;
+    color: #151515;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.case-prompt__text mark {
+    padding: 0.05em 0.3em;
+    border-radius: 4px;
+    background: rgba(255, 177, 135, 0.55);
+    color: inherit;
+}
+
+@media (max-width: 760px) {
+    .case-prompt__stage {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .case-voices,
+    .case-pair {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-bars__row {
+        grid-template-columns: minmax(0, 1fr) 3rem;
+        row-gap: 0.4rem;
+    }
+
+    .case-bars__label {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Quote carousel: one large quote card at a time, with arrow buttons either
+   side. Stepping is handled by scripts/quote-carousel.js. The card stays light
+   in dark mode, like the speech bubbles. All slides share one grid cell, so the
+   card is always as tall as the longest quote and nothing jumps when stepping. */
+.quote-carousel {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+}
+
+.quote-carousel__heading {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.quote-carousel__stage {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.75rem, 0.4rem + 1.5vw, 1.5rem);
+    width: 100%;
+    max-width: 46rem;
+}
+
+.quote-carousel__track {
+    display: grid;
+    padding: clamp(2.25rem, 1.75rem + 2vw, 3.25rem) clamp(1.5rem, 1rem + 2.5vw, 3rem) clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    border: 2px solid var(--card-stroke);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 6px 6px 0 0 var(--card-shadow-blue);
+    color: #151515;
+}
+
+/* Large opening quote mark centred at the top of the card */
+.quote-carousel__track::before {
+    content: "“";
+    grid-area: 1 / 1;
+    justify-self: center;
+    height: 0.5em;
+    margin-bottom: 0.75rem;
+    color: var(--brand-orange);
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.quote-carousel__slide {
+    grid-area: 2 / 1;
+    margin: 0;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.quote-carousel__slide.is-active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.quote-carousel__slide p {
+    margin: 0;
+    color: #151515;
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.quote-carousel__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 2px solid var(--card-stroke);
+    border-radius: 50%;
+    background: #fff;
+    color: #151515;
+    box-shadow: 2px 2px 0 0 var(--card-stroke);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.quote-carousel__arrow:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--card-stroke);
+}
+
+.quote-carousel__arrow:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--card-stroke);
+}
+
+.quote-carousel__arrow:focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
+}
+
+.quote-carousel__count {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The new quote slides in from the side the visitor is moving towards */
+.quote-carousel__slide.from-next {
+    animation: quote-in-next 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quote-carousel__slide.from-prev {
+    animation: quote-in-prev 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes quote-in-next {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes quote-in-prev {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* On narrow screens the arrows move below the card, either side of the count */
+@media (max-width: 560px) {
+    .quote-carousel {
+        grid-template-columns: auto auto auto;
+        justify-content: center;
+        column-gap: 1.5rem;
+    }
+
+    .quote-carousel__heading {
+        grid-column: 1 / -1;
+    }
+
+    .quote-carousel__stage {
+        display: contents;
+    }
+
+    .quote-carousel__track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .quote-carousel__arrow--prev {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .quote-carousel__count {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: center;
+    }
+
+    .quote-carousel__arrow--next {
+        grid-column: 3;
+        grid-row: 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quote-carousel__slide.from-next,
+    .quote-carousel__slide.from-prev {
+        animation: none;
     }
 }
 
